@@ -9,6 +9,7 @@ on:
     paths:
       - "plugins.json"
       - "tools/sync-feed.py"
+      - "tools/touch-heartbeat.py"
       - ".github/workflows/sync-feed.yml"
 
 permissions:
@@ -34,14 +35,21 @@ jobs:
       - name: Refresh aggregate plugin feed
         run: python tools/sync-feed.py
 
-      - name: Commit changed feed
+      - name: Keep scheduled sync active
+        run: python tools/touch-heartbeat.py
+
+      - name: Commit changed feed or heartbeat
         run: |
-          if git diff --quiet -- pluginmaster.json; then
-            echo "Aggregate feed is already current."
+          if git diff --quiet -- pluginmaster.json .github/last-sync.txt; then
+            echo "Aggregate feed and sync heartbeat are already current."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pluginmaster.json
-          git commit -m "Sync Dalamud plugin feed"
+          git add pluginmaster.json .github/last-sync.txt
+          if git diff --cached --quiet -- pluginmaster.json; then
+            git commit -m "Keep Dalamud plugin feed sync active"
+          else
+            git commit -m "Sync Dalamud plugin feed"
+          fi
           git push

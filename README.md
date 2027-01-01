@@ -66,10 +66,14 @@ ffxiv-plugins/
 ├── README.md                        # 插件目录与使用说明（本文件）
 ├── plugins.json                     # 需要聚合的独立插件仓库清单
 ├── pluginmaster.json                # 自动生成的聚合 feed（Dalamud 读取的文件）
+├── .github/
+│   ├── workflows/sync-feed.yml      # 定时 / 手动 / 配置变更时自动同步
+│   └── last-sync.txt                # 最近一次心跳时间（防止定时任务被停用）
 ├── tools/
 │   ├── sync-feed.py                 # 拉取、校验并生成聚合 feed
+│   ├── touch-heartbeat.py           # 按需刷新心跳时间
 │   └── test_sync_feed.py            # 离线测试
-└── .github/workflows/sync-feed.yml  # 定时 / 手动 / 配置变更时自动同步
+└── ...
 ```
 
 每个插件仓库的约定：
@@ -147,4 +151,4 @@ python -m unittest discover -s tools -p "test_*.py"
 - 本仓库只保存目录、同步工具和聚合后的 `pluginmaster.json`，不包含任何游戏安装目录中的文件。
 - 本仓库不会修改游戏的 `installedPlugins`、`pluginConfigs` 或 `devPlugins`，所有安装与更新都由用户在 Dalamud 内确认。
 - 下载地址和图标来自各插件仓库自己的 GitHub Release / 仓库文件；所有插件仓库都必须公开可访问。
-- 本仓库的 GitHub Actions 只更新 `pluginmaster.json` 一个文件。
+- 本仓库的 GitHub Actions 只更新聚合后的 `pluginmaster.json`；为了让 GitHub 的定时任务保持启用，每至少 20 天会刷新一次 `.github/last-sync.txt` 时间戳（不会写入其他内容，也不会改动任何插件仓库或游戏文件）。
