@@ -1,0 +1,47 @@
+name: Sync Dalamud plugin feed
+
+on:
+  schedule:
+    # Twice an hour; GitHub schedules may start a little late.
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "plugins.json"
+      - "tools/sync-feed.py"
+      - ".github/workflows/sync-feed.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-feed
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test feed builder
+        run: python -m unittest discover -s tools -p "test_*.py"
+
+      - name: Refresh aggregate plugin feed
+        run: python tools/sync-feed.py
+
+      - name: Commit changed feed
+        run: |
+          if git diff --quiet -- pluginmaster.json; then
+            echo "Aggregate feed is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pluginmaster.json
+          git commit -m "Sync Dalamud plugin feed"
+          git push

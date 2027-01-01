@@ -1,0 +1,31 @@
+[
+  {
+    "Author": "dajoey / CorbieKT（简体中文汉化）",
+    "Name": "Lazy Market Companion（自动上架与调价）",
+    "Punchline": "自动上架常售物品，并按布告板最低价匹配定价",
+    "Description": "维护一份“自动上架清单”，记录你常卖的物品。插件会按你选择的每组数量，通过雇员上架这些物品（也可在背包中预留库存），并按布告板最低价匹配定价，而不是压价；整个流程还能接入 AutoRetainer 的雇员探险周期。此外还能重新定价已有挂单（自动调价）。本插件是 Dagobert Price Matcher 的继任者，旧设置会自动导入。此仓库为非官方简体中文汉化版，基于官方 v0.2.8.33。",
+    "ApplicableVersion": "any",
+    "Tags": [
+      "marketboard",
+      "retainer",
+      "sell",
+      "price",
+      "match",
+      "autoretainer",
+      "chinese"
+    ],
+    "CategoryTags": [
+      "utility"
+    ],
+    "RepoUrl": "https://github.com/CorbieKT/LazyMarketCompanion-zh-CN",
+    "InternalName": "LazyMarketCompanion",
+    "AssemblyVersion": "0.2.8.34",
+    "DalamudApiLevel": 15,
+    "IconUrl": "https://raw.githubusercontent.com/CorbieKT/LazyMarketCompanion-zh-CN/main/assets/lazymarketcompanion-icon.png",
+    "ImageUrls": [],
+    "Changelog": "v0.2.8.34 简体中文版\n- 新增自动上架保护名单：加入后移除该物品全部品质的条目，并阻止手动、批量及自动补入。\n- 新增背包空闲阈值：在 AutoRetainer 多角色模式完成该角色当轮雇员流程后，空闲栏位低于阈值时可上架物品自动补入清单。\n- 自动补入不会修改保护名单或已有条目，也不会直接上架、调价或出售物品。",
+    "DownloadLinkInstall": "https://github.com/CorbieKT/LazyMarketCompanion-zh-CN/releases/download/v0.2.8.34-zh-CN/LazyMarketCompanion.zip",
+    "DownloadLinkUpdate": "https://github.com/CorbieKT/LazyMarketCompanion-zh-CN/releases/download/v0.2.8.34-zh-CN/LazyMarketCompanion.zip",
+    "AcceptsFeedback": false
+  }
+]
